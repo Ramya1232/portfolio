@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { text-decoration: none; transition: 0.3s; }
+
+    /* DARK THEME */
+    body.dark { background: #0d0f16; color: #fff; }
+    body.dark header { background: #0d0f16; }
+    body.dark nav a { color: #aaa; }
+    body.dark nav a:hover { color: #9f7aea; }
+    body.dark .card, body.dark .project-card { background: #141824; color: #fff; }
+    body.dark .contact-links a, body.dark .socials a { color: #fff; }
+    body.dark .contact-links a:hover, body.dark .socials a:hover { color: #9f7aea; }
+
+    /* LIGHT THEME */
+    body.light { background: #fff; color: #222; }
+    body.light header { background: #fff; border-bottom: 1px solid #ddd; }
+    body.light nav a { color: #444; }
+    body.light nav a:hover { color: #6a5acd; }
+    body.light .card, body.light .project-card { background: #f9f9f9; color: #222; }
+    body.light .contact-links a, body.light .socials a { color: #222; }
+    body.light .contact-links a:hover, body.light .socials a:hover { color: #6a5acd; }
+
+    /* Common */
+    section { padding: 60px 10%; }
+    header {
+      position: fixed; width: 100%; top: 0; left: 0;
+      padding: 15px 10%;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+    }
+    header h1 { font-size: 22px; font-weight: bold; }
+    nav a { margin-left: 20px; }
+
+    .theme-toggle { cursor: pointer; font-size: 20px; margin-left: 20px; }
+
+    #home {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 100vh;
+    }
+    .home-left { flex: 1; text-align: center; }
+    .home-left img {
+      width: 180px; height: 180px; border-radius: 50%;
+      border: 4px solid #6a5acd; margin-bottom: 20px;
+    }
+    .home-left h2 { font-size: 36px; font-weight: bold; }
+    .home-left h2 span { color: #9f7aea; }
+    .home-left p { margin: 10px 0 20px; }
+    .btns a {
+      display: inline-block; padding: 10px 20px; margin: 5px;
+      border-radius: 10px; font-weight: 500;
+    }
+    .resume { background: #9f7aea; color: #fff; }
+    .resume:hover { background: #7a55cc; }
+    .contact { border: 2px solid #9f7aea; color: #9f7aea; }
+    .contact:hover { background: #9f7aea; color: #fff; }
+
+    .home-right {
+      flex: 1; display: grid; grid-template-columns: repeat(2,1fr); gap: 15px;
+    }
+    .stat-card {
+      padding: 20px; border-radius: 10px; text-align: center;
+      transition: transform 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-5px); }
+    .stat-card h3 { font-size: 24px; color: #9f7aea; }
+
+    h2.section-title {
+      font-size: 28px; text-align: center; margin-bottom: 30px; color: #9f7aea;
+    }
+
+    /* GRID CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+    .card, .project-card {
+      border-radius: 10px; padding: 20px;
+      text-align: center; transition: transform 0.3s;
+    }
+    .card:hover, .project-card:hover { transform: translateY(-5px); }
+    .card h3 { color: #6a5acd; margin-bottom: 10px; }
+    .card p { font-size: 14px; margin-bottom: 10px; }
+
+    /* Projects */
+    .project-card img {
+      width: 100%; height: 160px; object-fit: cover; border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .project-card h3 { margin: 10px 0; color: #9f7aea; }
+    .project-card a { color: #6a5acd; font-weight: bold; display: inline-block; margin-top: 5px; }
+
+    /* Contact */
+    .contact-links { text-align: center; margin-top: 15px; }
+    .contact-links a { font-size: 22px; margin: 0 15px; }
+
+    @media(max-width: 900px) {
+      #home { flex-direction: column; text-align: center; }
+      .home-right { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <!-- Navbar -->
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#internships">Internships</a>
+      <a href="#contact">Contact</a>
+      <span class="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></span>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home">
+    <div class="home-left">
+      <img src="pic.jpg" alt="Profile Photo">
+      <h2>Hi, I'm <span>Ramya Koppaka</span></h2>
+      <p>IT Student | Aspiring Java Full Stack Developer.</p><p>Motivated graduate with strong communication skills seeking entry-level opportunities.</p>
+      <div class="btns">
+        <a href="myresume2.pdf" target="_blank" class="resume">Download Resume</a>
+        <a href="#contact" class="contact">Contact Me</a>
+      </div>
+      <div class="socials">
+        <a href="mailto:ramyakoppaka7@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/ramya-koppaka" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/Ramya1232" target="_blank"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="stat-card"><h3>2+</h3><p>Years of Learning</p></div>
+      <div class="stat-card"><h3>1+</h3><p>Completed Projects</p></div>
+      <div class="stat-card"><h3>5+</h3><p>Tech Skills</p></div>
+      <div class="stat-card"><h3>2+</h3><p>Internships</p></div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Frontend</h3><p>HTML, CSS, JavaScript</p></div>
+      <div class="card"><h3>Backend</h3><p>Java, Spring Boot, PHP</p></div>
+      <div class="card"><h3>Database & Tools</h3><p>MySQL, Git & GitHub</p></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+      <div class="project-card">
+        <img src="OIP.jpg" alt="Restaurant Management System">
+        <h3>Restaurant Management System</h3>
+        <p>Web app to manage restaurant orders and staff.</p>
+        <a href="https://github.com/Ramya1232/RestaurantManagementSystem.git" target="_blank">View Project</a>
+      </div>
+      <div class="project-card">
+        <img src="img.jpg" alt="ECommerce Application">
+        <h3>ECommerce Application</h3>
+        <p>A Simple ECommerce website built using React and Vite.</p>
+        <a href="https://github.com/Ramya1232/EApplication.git" target="_blank">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internships -->
+  <section id="internships">
+    <h2 class="section-title">Internships</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Web Development Intern</h3>
+        <p>Completed Web Full Stack Development Internship, focusing on modern responsive web applications.</p>
+        <a href="https://eduskills.com" target="_blank">Company Site</a>
+      </div>
+      <div class="card">
+        <h3>Full Stack Java Developer Virtual Intern Intern</h3>
+        <p>Completed Java Full Stack Development Internship, building scalable backend and frontend solutions.</p>
+        <a href="https://eduskills.com" target="_blank">Company Site</a>
+      </div>
+      <div class="card">
+        <h3>Google Cloud Generative AI Virtual Intern</h3>
+        <p>Completed Google Cloud Generative AI Virtual Internship, gaining hands-on experience with cloud-based AI tools and applications.</p>
+        <a href="https://eduskills.com" target="_blank">Company Site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">Get in Touch</h2>
+    <p style="text-align:center;">You can reach me via:</p>
+    <div class="contact-links">
+      <a href="mailto:ramyakoppaka7@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+      <a href="tel:+919676144588"><i class="fa-solid fa-phone"></i></a>
+      <a href="https://www.linkedin.com/in/ramya-koppaka" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/Ramya1232" target="_blank"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </section>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      document.body.classList.toggle("light");
+      const icon = document.querySelector(".theme-toggle i");
+      icon.className = document.body.classList.contains("dark")
+        ? "fa-solid fa-moon"
+        : "fa-solid fa-sun";
+    }
+  </script>
+</body>
+</html>
